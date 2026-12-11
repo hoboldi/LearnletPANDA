@@ -19,11 +19,11 @@ class ViT(Classifier):
     size and resizes the position embeddings. Nothing is resized, so µm/px stays the same.
     """
 
-    def __init__(self, num_classes: int = 4, pretrained: bool = True, freeze: bool = True):
+    def __init__(self, num_classes: int = 4, pretrained: bool = True, freeze: bool = True, head_hidden: int = 0):
         backbone = timm.create_model(LUNIT_VIT_S16, pretrained=pretrained, num_classes=0,
                                      dynamic_img_size=True, dynamic_img_pad=True)
         cfg = backbone.pretrained_cfg
-        super().__init__(backbone, backbone.num_features, num_classes, cfg["mean"], cfg["std"], freeze)
+        super().__init__(backbone, backbone.num_features, num_classes, cfg["mean"], cfg["std"], freeze, head_hidden)
         self.patch_size = backbone.patch_embed.patch_size[0]
 
     @property

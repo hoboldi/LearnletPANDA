@@ -34,3 +34,7 @@ dist/
 
 # macOS
 .DS_Store
+
+# MLflow (scripts/train.py): tracking database and artifacts
+mlflow.db
+mlruns/

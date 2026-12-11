@@ -1,0 +1,20 @@
+name: vit_grid256_finetune
+data:
+  name: tiles
+  grid: data/tiles/grid256.csv
+  mpp: 0.97
+  folds: [2, 3, 4]                # fold 0 = test, fold 1 = validation
+model:
+  name: vit_s16
+  num_classes: 4
+  freeze: false
+train:
+  epochs: 30
+  patience: 4
+  lr_patience: 1
+  lr_metric: loss
+  batch_size: 64
+  lr: 3.0e-5
+  weight_decay: 0.33
+  num_workers: 8
+  val_folds: [1]

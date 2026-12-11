@@ -1,0 +1,21 @@
+name: vit_grid1024_head
+data:
+  name: tiles
+  grid: data/tiles/grid1024.csv
+  mpp: 0.97
+  folds: [2, 3, 4]                # fold 0 = test, fold 1 = validation
+model:
+  name: vit_s16
+  num_classes: 4
+  freeze: true
+  head_hidden: 512
+train:
+  epochs: 30
+  patience: 4
+  lr_patience: 1
+  lr_metric: loss
+  batch_size: 32
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  num_workers: 8
+  val_folds: [1]

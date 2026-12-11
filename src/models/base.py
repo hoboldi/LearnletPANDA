@@ -16,7 +16,7 @@ class Normalize(nn.Module):
 
 
 class Classifier(nn.Module):
-    """normalize -> backbone (image -> pooled features) -> linear head.
+    """normalize -> backbone (image -> pooled features) -> head (linear, or an MLP with `head_hidden`).
 
     Maps images [B, 3, H, W] of any size to logits [B, num_classes], or to the
     pooled features [B, D] when num_classes=0. What explainers can rely on:
@@ -30,11 +30,16 @@ class Classifier(nn.Module):
       input pixels [B, H, W].
     """
 
-    def __init__(self, backbone: nn.Module, num_features: int, num_classes: int, mean, std, freeze: bool):
+    def __init__(self, backbone: nn.Module, num_features: int, num_classes: int, mean, std, freeze: bool, head_hidden: int = 0):
         super().__init__()
         self.normalize = Normalize(mean, std)
         self.backbone = backbone.requires_grad_(not freeze)
-        self.head = nn.Linear(num_features, num_classes) if num_classes else nn.Identity()
+        if not num_classes:
+            self.head = nn.Identity()
+        elif head_hidden:  # MLP head: Linear - ReLU - Linear
+            self.head = nn.Sequential(nn.Linear(num_features, head_hidden), nn.ReLU(), nn.Linear(head_hidden, num_classes))
+        else:
+            self.head = nn.Linear(num_features, num_classes)
         self.freeze = freeze
 
     def forward(self, x: Tensor) -> Tensor:

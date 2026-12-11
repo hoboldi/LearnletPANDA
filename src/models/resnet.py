@@ -16,10 +16,10 @@ class ResNet50(Classifier):
     layer4 and the randomisation check finds its stages.
     """
 
-    def __init__(self, num_classes: int = 4, pretrained: bool = True, freeze: bool = True):
+    def __init__(self, num_classes: int = 4, pretrained: bool = True, freeze: bool = True, head_hidden: int = 0):
         backbone = timm.create_model(LUNIT_RESNET50, pretrained=pretrained, num_classes=0)
         cfg = backbone.pretrained_cfg
-        super().__init__(backbone, backbone.num_features, num_classes, cfg["mean"], cfg["std"], freeze)
+        super().__init__(backbone, backbone.num_features, num_classes, cfg["mean"], cfg["std"], freeze, head_hidden)
 
     @property
     def cam_layer(self) -> nn.Module:
