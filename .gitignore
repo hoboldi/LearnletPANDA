@@ -1,0 +1,36 @@
+# Data (folders kept via .gitkeep)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+data/tiles/
+data/features/
+data/explanations/
+data/cache/
+data/*.csv
+
+# Docs
+docs/
+
+# Experiment outputs (checkpoints, metrics, heatmaps)
+experiments/
+
+# SLURM job logs (jobs/run.sh)
+logs/
+
+# Editor and assistant settings (.vscode/sftp.json holds credentials)
+.vscode
+.claude
+CLAUDE.md
+
+# Python
+.venv
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# macOS
+.DS_Store
