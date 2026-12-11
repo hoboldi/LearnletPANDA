@@ -5,7 +5,7 @@ patch tokens) as a bag of instances and pools them with learnable attention plus
 instance-level clustering supervision (Lu et al., Nature Biomedical Engineering 2021).
 
 Subclasses `Classifier`, takes RGB tiles `[B, 3, H, W]` in `[0, 1]`, trains directly
-with `scripts/train.py`, and exposes `attention_maps(x, target=...)` for explanation.
+with `scripts/training/train.py`, and exposes `attention_maps(x, target=...)` for explanation.
 """
 import math
 

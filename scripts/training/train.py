@@ -1,9 +1,9 @@
 """Train a model on the tile task (benign / Gleason 3 / 4 / 5), from WaveletPANDA's
-scripts/train.py
+scripts/training/train.py
 
-uv run python scripts/train.py configs/<dir>/<run>.yaml           # start (over): a new MLflow run
-uv run python scripts/train.py configs/<dir>/<run>.yaml resume    # continue the config's latest run from its last.pt
-uv run python scripts/train.py configs/<dir>/<run>.yaml epoch0    # only score the untrained model, then stop
+uv run python scripts/training/train.py configs/<dir>/<run>.yaml           # start (over): a new MLflow run
+uv run python scripts/training/train.py configs/<dir>/<run>.yaml resume    # continue the config's latest run from its last.pt
+uv run python scripts/training/train.py configs/<dir>/<run>.yaml epoch0    # only score the untrained model, then stop
 
 Training loop: score the untrained model (epoch 0), then per epoch one pass over every tile of
 the config's `data.folds` in a new random order (class-weighted cross-entropy, augmentation, AdamW),
@@ -42,7 +42,7 @@ from src.data import build_dataset
 from src.data.tiles import LABELS
 from src.models import build_model
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CLASS_NAMES = [label if label == "benign" else f"G{label}" for label in LABELS]  # benign, G3, G4, G5
 
 
